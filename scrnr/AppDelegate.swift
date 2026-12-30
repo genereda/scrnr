@@ -312,6 +312,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// Intercepts Cmd+, from the SwiftUI Settings scene to prevent it from creating an
+    /// unmanaged NSWindow (isReleasedWhenClosed=true by default) that stays in AppKit's
+    /// display-cycle observer list as a dangling pointer after closing → _postWindowNeedsLayout SIGABRT.
+    @objc func showPreferencesWindow(_ sender: Any?) {
+        openSettings()
+    }
+
     @objc private func openSettings() {
         if settingsWindow == nil {
             let view = SettingsView()
