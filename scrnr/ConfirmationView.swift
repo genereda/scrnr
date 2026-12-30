@@ -73,4 +73,8 @@ private class CountdownModel: ObservableObject {
         timer?.invalidate()
         timer = nil
     }
+
+    deinit {
+        stop()
+    }
 }
